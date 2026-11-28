@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>An AI that builds on-brand Canva proposals from a project folder | Flowlamina case study</title>
+  <meta name="description" content="A case study: an AI assistant that reads a design-build studio's project folder and drafts its 24-page client proposal inside the studio's own Canva design, following the designer's own rules, with every figure traced back to its source.">
+  <link rel="canonical" href="https://flowlamina.com/resources/canva-ai-proposal-builder/">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="An AI that builds on-brand Canva proposals from a project folder | Flowlamina case study">
+  <meta property="og:description" content="A design-build studio's 24-page client proposal, drafted in its own Canva design in about 20 minutes, following the designer's rules, with every figure traced to its source.">
+  <meta property="og:url" content="https://flowlamina.com/resources/canva-ai-proposal-builder/">
+  <meta property="og:image" content="https://flowlamina.com/assets/og-card.png">
+  <meta property="og:site_name" content="Flowlamina">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="An AI that builds on-brand Canva proposals from a project folder | Flowlamina case study">
+  <meta name="twitter:description" content="A design-build studio&#x27;s 24-page client proposal, drafted in its own Canva design in about 20 minutes, following the designer&#x27;s rules, with every figure traced to its source.">
+  <meta name="twitter:image" content="https://flowlamina.com/assets/og-card.png">
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://flowlamina.com/resources/canva-ai-proposal-builder/#article",
+    "mainEntityOfPage": "https://flowlamina.com/resources/canva-ai-proposal-builder/",
+    "headline": "On-brand Canva proposals, built by AI from a project folder",
+    "description": "A case study: an AI assistant that reads a design-build studio's project folder and drafts its 24-page client proposal inside the studio's own Canva design, following the designer's own rules, with every figure traced back to its source.",
+    "inLanguage": "en-AU",
+    "image": "https://flowlamina.com/assets/og-card.png",
+    "datePublished": "2026-11-29",
+    "dateModified": "2026-11-29",
+    "author": {
+      "@type": "Person",
+      "@id": "https://flowlamina.com/#harshan",
+      "name": "Harshan Karthikeyan",
+      "url": "https://flowlamina.com/#founder",
+      "jobTitle": "Founder"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://flowlamina.com/#org",
+      "name": "Flowlamina",
+      "url": "https://flowlamina.com/",
+      "logo": "https://flowlamina.com/assets/logo.png"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://flowlamina.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Resources", "item": "https://flowlamina.com/resources/" },
+      { "@type": "ListItem", "position": 3, "name": "On-brand Canva proposals, built by AI", "item": "https://flowlamina.com/resources/canva-ai-proposal-builder/" }
+    ]
+  }
+]
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .cs-hero { padding: 6.5rem 0 2.4rem; }
+    .cs-hero .lede { max-width: 46rem; }
+    .cs-meta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.7rem; }
+    .cs-tag {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em;
+      color: var(--green-700); background: var(--mint);
+      border: 1px solid var(--green-100); border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+    }
+    .back-link { display: block; margin-bottom: 1.4rem; font-weight: 600; font-size: 0.92rem; }
+
+    .hero-money {
+      font-weight: 850; letter-spacing: -0.03em; line-height: 1.0;
+      font-size: clamp(2.5rem, 7.4vw, 4.7rem); max-width: 17ch; margin-top: 0.3rem;
+    }
+    .hero-money .amt { color: var(--green-700); }
+    .hero-emph {
+      margin-top: 1.4rem; max-width: 44ch;
+      font-size: clamp(1.05rem, 2.6vw, 1.35rem); font-weight: 600; line-height: 1.45; color: var(--ink);
+    }
+    .hero-emph b { color: var(--green-700); }
+
+    .loud-h2 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.06; letter-spacing: -0.02em; }
+    .lead-in { font-size: clamp(1.1rem, 2.4vw, 1.32rem); color: var(--ink-soft); max-width: 52ch; margin-top: 1rem; line-height: 1.5; }
+
+    .mini-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; margin-top: 0.4rem; }
+    .mini-stat {
+      flex: 1 1 200px; max-width: 250px;
+      background: var(--paper); border: 1px solid var(--green-100); border-radius: var(--radius);
+      padding: 1.7rem 1.2rem; box-shadow: 0 8px 24px rgba(27, 67, 50, 0.06);
+    }
+    .mini-stat .n { display: block; font-size: clamp(2rem, 4.6vw, 2.9rem); font-weight: 800; color: var(--green-700); line-height: 1; letter-spacing: -0.01em; }
+    .mini-stat .l { display: block; margin: 0.5rem auto 0; font-size: 0.92rem; color: var(--ink-soft); max-width: 19ch; }
+
+    .flow { display: flex; align-items: stretch; gap: 0.5rem; margin-top: 2.8rem; flex-wrap: wrap; }
+    .flow-step {
+      flex: 1 1 220px; background: var(--paper); border: 1px solid var(--green-100);
+      border-radius: var(--radius); padding: 1.8rem 1.4rem; text-align: center;
+      box-shadow: 0 8px 24px rgba(27, 67, 50, 0.06);
+    }
+    .flow-step .emoji { font-size: 2.6rem; display: block; line-height: 1; margin-bottom: 0.9rem; }
+    .flow-step h3 { font-size: 1.12rem; }
+    .flow-step p { color: var(--ink-soft); font-size: 0.98rem; margin-top: 0.5rem; line-height: 1.5; }
+    .flow-arrow { align-self: center; color: var(--green-500); font-size: 2.2rem; font-weight: 700; padding: 0 0.3rem; }
+    @media (max-width: 760px) {
+      .flow { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); padding: 0.2rem 0; align-self: center; }
+    }
+
+    .proof-figure {
+      margin: 2.2rem 0 0; border: 1px solid var(--green-100); border-radius: var(--radius);
+      overflow: hidden; background: var(--paper); box-shadow: 0 12px 34px rgba(27, 67, 50, 0.09);
+      width: min(92vw, 1120px); margin-left: calc(50% - min(46vw, 560px));
+    }
+    .proof-bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1rem; background: var(--paper); border-bottom: 1px solid var(--green-100); }
+    .proof-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--green-200); display: inline-block; }
+    .proof-bar i.r { background: #E0655A; } .proof-bar i.y { background: #E0A94A; } .proof-bar i.g { background: #57A877; }
+    .proof-bar .lbl { font-family: ui-monospace, Menlo, monospace; font-size: 0.86rem; color: var(--ink-soft); margin-left: 0.4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .proof-figure figcaption { padding: 1.05rem 1.25rem; font-size: 1rem; color: var(--ink-soft); border-top: 1px solid var(--green-100); line-height: 1.6; max-width: 72ch; margin-inline: auto; }
+    .proof-figure figcaption b { color: var(--ink); font-weight: 650; }
+
+    .diagram-wrap { overflow-x: auto; background: #fff; padding: 0.8rem 0.4rem; }
+    .diagram-wrap svg { display: block; width: 100%; min-width: 720px; height: auto; margin: 0 auto; }
+
+    .mini-head { margin-top: 2.8rem; font-size: 1.08rem; font-weight: 750; color: var(--ink); letter-spacing: 0.01em; }
+    .mini-head + .proof-figure { margin-top: 1rem; }
+
+    /* ===== ORIGINAL MOCKUPS (not real screenshots) ===== */
+    .mock { text-align: left; background: #fff; color: var(--ink); }
+
+    /* page-notes mockup: a design page beside its notes panel */
+    .mock-notes { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+    .pg-wrap { background: #EEF1EE; padding: clamp(1rem, 3vw, 2rem); display: grid; place-items: center; min-width: 0; }
+    .pg { background: #FBF8F3; width: 100%; max-width: 34rem; aspect-ratio: 16 / 10; border-radius: 4px; box-shadow: 0 6px 20px rgba(0,0,0,0.10); padding: 7% 8%; display: flex; flex-direction: column; min-width: 0; }
+    .pg .pg-kicker { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: #8A7A66; font-weight: 700; }
+    .pg .pg-title { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.1rem, 2.6vw, 1.7rem); color: #2E2A25; margin-top: 0.4rem; line-height: 1.15; }
+    .pg .pg-body { font-size: clamp(0.68rem, 1.3vw, 0.82rem); color: #4A443D; line-height: 1.6; margin-top: 0.8rem; }
+    .pg .pg-body + .pg-body { margin-top: 0.5rem; }
+    .pg .pg-foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: #9A8C7A; }
+    .pg .lock { font-size: 0.58rem; color: #2D6A4F; background: #E6F2EA; border-radius: 4px; padding: 0.1rem 0.35rem; letter-spacing: 0.04em; text-transform: none; }
+    .notes-panel { border-left: 1px solid var(--green-100); padding: 1.4rem 1.3rem; min-width: 0; }
+    .notes-panel .np-head { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+    .notes-panel .np-text { margin-top: 0.7rem; font-size: 0.95rem; line-height: 1.6; background: #FFFBEA; border: 1px solid #F0E3A8; border-radius: 10px; padding: 0.9rem 1rem; color: #3D3724; }
+    .notes-panel .np-text li { margin: 0.25rem 0 0.25rem 1rem; }
+    .notes-panel .np-read { margin-top: 1rem; font-size: 0.88rem; color: var(--green-900); background: var(--mint); border: 1px solid var(--green-100); border-radius: 10px; padding: 0.7rem 0.9rem; line-height: 1.5; }
+    @media (max-width: 760px) { .mock-notes { grid-template-columns: minmax(0, 1fr); } .notes-panel { border-left: none; border-top: 1px solid var(--green-100); } }
+
+    /* source-map mockup */
+    .mock-map { padding: 1.4rem clamp(0.8rem, 3vw, 2rem) 1.6rem; overflow-x: auto; }
+    .mock-map table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.92rem; }
+    .mock-map th { text-align: left; font-size: 0.74rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); padding: 0.55rem 0.7rem; border-bottom: 2px solid var(--green-100); }
+    .mock-map td { padding: 0.65rem 0.7rem; border-bottom: 1px solid #EDF1EE; vertical-align: top; line-height: 1.45; }
+    .mock-map td.amt { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+    .mock-map td.src { color: var(--ink-soft); }
+    .mock-map tr.check td { background: #FFF7E0; }
+    .mock-map .flag { display: inline-block; font-size: 0.74rem; font-weight: 700; color: #8A5A00; background: #FFE9A8; border-radius: 6px; padding: 0.1rem 0.45rem; margin-left: 0.3rem; }
+    .mock-map .ok { display: inline-block; font-size: 0.74rem; font-weight: 700; color: var(--green-700); background: var(--mint); border-radius: 6px; padding: 0.1rem 0.45rem; }
+    .mock-map .search { display: flex; gap: 0.6rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
+    .mock-map .search span { font-size: 0.86rem; color: var(--ink-soft); border: 1px solid var(--green-100); border-radius: 8px; padding: 0.4rem 0.8rem; min-width: 14rem; }
+    .mock-map .search b { font-size: 0.86rem; color: var(--green-900); }
+
+    /* worth cards */
+    .worth-grid { margin-top: 2.6rem; }
+    .worth-card { text-align: center; }
+    .worth-card .wc-emoji { font-size: 2.2rem; display: block; line-height: 1; margin-bottom: 0.9rem; }
+    .worth-card h3 { font-size: 1.15rem; }
+    .worth-card p { color: var(--ink-soft); margin-top: 0.6rem; line-height: 1.55; }
+    .worth-card .payoff {
+      display: inline-block; margin-top: 1rem; font-weight: 700; font-size: 0.9rem;
+      color: var(--green-700); background: var(--mint); border: 1px solid var(--green-100);
+      border-radius: 999px; padding: 0.35rem 0.85rem;
+    }
+
+    /* limits list */
+    .limits { max-width: 52rem; margin: 2.4rem auto 0; display: grid; gap: 1rem; text-align: left; }
+    .limit { background: var(--paper); border: 1px solid var(--green-100); border-radius: var(--radius); padding: 1.2rem 1.4rem; box-shadow: 0 6px 18px rgba(27, 67, 50, 0.05); }
+    .limit h3 { font-size: 1.05rem; }
+    .limit p { color: var(--ink-soft); margin-top: 0.4rem; line-height: 1.55; }
+    .limit p b { color: var(--ink); }
+
+    main .container { text-align: center; }
+    .hero-money, .cs-hero .lede, .hero-emph, .lead-in, .section-sub { margin-left: auto; margin-right: auto; }
+    .cs-meta, .mini-stats, .flow { justify-content: center; }
+  </style>
+</head>
+<body>
+
+  <header class="nav-wrap">
+    <nav class="container nav">
+      <a class="brand" href="/">
+        <img src="/assets/logo-sm.png" alt="" width="34" height="34">
+        <span>Flowlamina</span>
+      </a>
+      <div class="nav-links">
+        <a href="/#services">Services</a>
+        <a href="/resources/">Resources</a>
+        <a href="https://www.youtube.com/@hkaiautomate" target="_blank" rel="noopener">YouTube</a>
+        <a class="btn btn-small" href="https://calendly.com/harshan-flowlamina/30min" target="_blank" rel="noopener">Book a call</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 1. HERO -->
+    <section class="cs-hero">
+      <div class="container">
+        <a class="back-link" href="/resources/">← All resources</a>
+        <p class="eyebrow">Case study · Canva + AI</p>
+        <h1 class="hero-money">A 24-page proposal, <span class="amt">on brand, in about 20 minutes</span></h1>
+        <p class="lede">A design-build renovation studio writes a long, beautifully designed proposal for every homeowner, in Canva. I built them an AI assistant that reads the project folder and drafts that proposal <strong>inside their own Canva design</strong>, following the designer's own rules, so the team only has to review and adjust it.</p>
+        <p class="hero-emph">The design stays theirs. The copy follows their rules. And <b>every number on the page can be traced back to where it came from.</b></p>
+        <div class="cs-meta">
+          <span class="cs-tag">Canva</span>
+          <span class="cs-tag">Google Drive</span>
+          <span class="cs-tag">AI assistant</span>
+          <span class="cs-tag">Details sanitised · no client data</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. METRICS -->
+    <section class="section" style="padding-top: 0.6rem;">
+      <div class="container">
+        <div class="mini-stats">
+          <div class="mini-stat"><span class="n">24</span><span class="l">pages built in their own Canva layout</span></div>
+          <div class="mini-stat"><span class="n">~20 min</span><span class="l">from project folder to a full draft</span></div>
+          <div class="mini-stat"><span class="n">4 → 2</span><span class="l">past proposals turned into two master templates</span></div>
+          <div class="mini-stat"><span class="n">0</span><span class="l">original designs ever edited</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THE SIMPLE IDEA -->
+    <section class="section tint">
+      <div class="container">
+        <h2 class="loud-h2">The simple idea</h2>
+        <p class="lead-in">The team already does the hard thinking: the meetings, the estimate, the inspiration photos. The assistant turns that into the finished proposal, in three steps.</p>
+
+        <div class="flow">
+          <div class="flow-step">
+            <span class="emoji">📁</span>
+            <h3>1. Read the project folder</h3>
+            <p>Meeting notes, the estimate spreadsheet, homeowner emails, photos and mood boards. Read only, never changed.</p>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step">
+            <span class="emoji">✍️</span>
+            <h3>2. Write it their way</h3>
+            <p>Copy in the studio's own voice, following the instructions the designer left on each Canva page.</p>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step">
+            <span class="emoji">🎨</span>
+            <h3>3. Build a new version in Canva</h3>
+            <p>A fresh copy of the master template, filled page by page, with the project's own photos in place.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HOW IT FITS TOGETHER -->
+    <section class="section">
+      <div class="container">
+        <h2 class="loud-h2">A system, not a one-off design</h2>
+        <p class="lead-in">The masters are locked. Every proposal is a new numbered version in its own project folder, so nothing the team has already made is ever overwritten.</p>
+
+        <figure class="proof-figure">
+          <div class="proof-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="lbl">How a proposal gets made</span></div>
+          <div class="diagram-wrap">
+            <svg viewBox="0 0 1120 470" role="img" aria-label="Diagram: the project folder (notes, estimate, emails, photos) is read by the AI assistant, which copies the locked master template from the Canva proposal library into a new numbered version in the project's folder, and hands the team a source map and a list of things to check.">
+              <defs>
+                <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2D6A4F"></path></marker>
+                <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#47946F"></path></marker>
+              </defs>
+              <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+                <text x="140" y="34" text-anchor="middle" fill="#2D6A4F" font-size="14" font-weight="700" letter-spacing="1.5">PROJECT FOLDER</text>
+                <text x="560" y="34" text-anchor="middle" fill="#2D6A4F" font-size="14" font-weight="700" letter-spacing="1.5">AI ASSISTANT</text>
+                <text x="960" y="34" text-anchor="middle" fill="#2D6A4F" font-size="14" font-weight="700" letter-spacing="1.5">CANVA</text>
+
+                <!-- inputs -->
+                <g>
+                  <rect x="40" y="56" width="200" height="54" rx="12" fill="#fff" stroke="#DBE5DD" stroke-width="1.5"></rect>
+                  <text x="62" y="90" font-size="20">🗒️</text><text x="94" y="88" fill="#1f2a25" font-size="14" font-weight="650">Meeting notes</text>
+                  <rect x="40" y="124" width="200" height="54" rx="12" fill="#fff" stroke="#DBE5DD" stroke-width="1.5"></rect>
+                  <text x="62" y="158" font-size="20">📊</text><text x="94" y="156" fill="#1f2a25" font-size="14" font-weight="650">Estimate sheet</text>
+                  <rect x="40" y="192" width="200" height="54" rx="12" fill="#fff" stroke="#DBE5DD" stroke-width="1.5"></rect>
+                  <text x="62" y="226" font-size="20">✉️</text><text x="94" y="224" fill="#1f2a25" font-size="14" font-weight="650">Homeowner emails</text>
+                  <rect x="40" y="260" width="200" height="54" rx="12" fill="#fff" stroke="#DBE5DD" stroke-width="1.5"></rect>
+                  <text x="62" y="294" font-size="20">🖼️</text><text x="94" y="292" fill="#1f2a25" font-size="14" font-weight="650">Project photos</text>
+                  <text x="140" y="346" text-anchor="middle" fill="#414e47" font-size="13" font-style="italic">read only, never changed</text>
+                </g>
+
+                <path d="M240,83 C 320,83 330,180 412,180" fill="none" stroke="#47946F" stroke-width="2.2" marker-end="url(#ar2)"></path>
+                <path d="M240,151 C 320,151 330,196 412,196" fill="none" stroke="#47946F" stroke-width="2.2" marker-end="url(#ar2)"></path>
+                <path d="M240,219 C 320,219 330,212 412,212" fill="none" stroke="#47946F" stroke-width="2.2" marker-end="url(#ar2)"></path>
+                <path d="M240,287 C 320,287 330,228 412,228" fill="none" stroke="#47946F" stroke-width="2.2" marker-end="url(#ar2)"></path>
+
+                <!-- assistant -->
+                <rect x="412" y="120" width="296" height="170" rx="22" fill="#F1F4F1" stroke="#2D6A4F" stroke-width="2.6"></rect>
+                <text x="560" y="170" text-anchor="middle" font-size="34">🤖</text>
+                <text x="560" y="206" text-anchor="middle" fill="#1b4332" font-size="18" font-weight="800">Drafts the proposal</text>
+                <text x="560" y="232" text-anchor="middle" fill="#414e47" font-size="13">follows the designer's page notes</text>
+                <text x="560" y="252" text-anchor="middle" fill="#414e47" font-size="13">and the studio's house preferences</text>
+                <text x="560" y="272" text-anchor="middle" fill="#414e47" font-size="13">checks every page before saving</text>
+
+                <!-- canva side -->
+                <rect x="800" y="56" width="300" height="118" rx="14" fill="#1b4332"></rect>
+                <text x="822" y="86" fill="#fff" font-size="14" font-weight="750">📚 Proposal library</text>
+                <text x="822" y="112" fill="#D7EBDD" font-size="13">Master template (24 pages)</text>
+                <text x="822" y="132" fill="#D7EBDD" font-size="13">Master template, drawings-led</text>
+                <text x="822" y="152" fill="#D7EBDD" font-size="13">Past proposals · locked 🔒</text>
+
+                <path d="M950,174 L950,216" fill="none" stroke="#2D6A4F" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#ar)"></path>
+                <text x="962" y="200" fill="#2D6A4F" font-size="12.5" font-weight="650">copied, never edited</text>
+
+                <rect x="800" y="220" width="300" height="122" rx="14" fill="#fff" stroke="#2D6A4F" stroke-width="2"></rect>
+                <text x="822" y="250" fill="#1f2a25" font-size="14" font-weight="750">📂 Project folder in Canva</text>
+                <text x="822" y="276" fill="#414e47" font-size="13">Proposal V1</text>
+                <text x="822" y="296" fill="#414e47" font-size="13">Proposal V2</text>
+                <text x="822" y="318" fill="#2D6A4F" font-size="13" font-weight="750">Proposal V3 ← this run</text>
+
+                <path d="M708,226 C 760,226 760,300 798,300" fill="none" stroke="#2D6A4F" stroke-width="2.6" marker-end="url(#ar)"></path>
+                <path d="M800,115 C 760,115 750,170 710,176" fill="none" stroke="#47946F" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#ar2)"></path>
+                <text x="790" y="200" text-anchor="end" fill="#414e47" font-size="12" font-style="italic">reads the master</text>
+
+                <!-- hand-over -->
+                <rect x="412" y="364" width="296" height="80" rx="14" fill="#fff" stroke="#DBE5DD" stroke-width="1.5"></rect>
+                <text x="434" y="396" fill="#1f2a25" font-size="14" font-weight="750">📋 Hand-over to the team</text>
+                <text x="434" y="420" fill="#414e47" font-size="13">source map + what to check first</text>
+                <path d="M560,290 L560,360" fill="none" stroke="#2D6A4F" stroke-width="2.4" marker-end="url(#ar)"></path>
+              </g>
+            </svg>
+          </div>
+          <figcaption><b>Illustration of the real setup.</b> The studio keeps its master templates and past proposals in a locked library. Each run copies the right master into the project's folder as the next version, fills it, and hands the team a source map and a short list of things to check.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5. PAGE NOTES = THE DESIGNER'S RULES -->
+    <section class="section tint">
+      <div class="container">
+        <p class="eyebrow">Non-designers, on-brand output</p>
+        <h2 class="loud-h2">The designer's rules live in the design</h2>
+        <p class="lead-in">The studio's designer writes instructions in the notes of each Canva page: how long, what tone, what never to say. The assistant reads those notes on every run. Change a note, and the next proposal follows it. No developer needed.</p>
+
+        <figure class="proof-figure">
+          <div class="proof-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="lbl">Canva · Proposal V2 · page 4 with its notes</span></div>
+          <div class="mock mock-notes">
+            <div class="pg-wrap">
+              <div class="pg">
+                <span class="pg-kicker">Your project</span>
+                <span class="pg-title">A brighter, calmer home for the whole family</span>
+                <p class="pg-body">Sam and Priya, you told us the ground floor feels closed in and the kitchen no longer works for a family of five. This plan opens the back of the house to the garden and gives every room a clear job.</p>
+                <p class="pg-body">We have kept the original staircase and front rooms you love, and focused the budget where you will feel it every day.</p>
+                <div class="pg-foot"><span>Design Build Proposal</span><span class="lock">🔒 layout locked</span><span>04</span></div>
+              </div>
+            </div>
+            <div class="notes-panel">
+              <div class="np-head">Page notes (written by the designer)</div>
+              <div class="np-text">
+                <ul>
+                  <li>Two short paragraphs, warm and plain.</li>
+                  <li>Speak to the homeowners by first name.</li>
+                  <li>Use their own words from the meeting.</li>
+                  <li>Never mention cost or profit here.</li>
+                </ul>
+              </div>
+              <div class="np-read">✅ Read on every run. Edit the note in Canva and the next proposal follows it.</div>
+            </div>
+          </div>
+          <figcaption><b>Illustration, invented homeowners.</b> The page keeps the studio's layout, fonts and colours. Only the text in the editable boxes changes, and the notes beside it are the designer's standing instructions.</figcaption>
+        </figure>
+
+        <div class="grid grid-3 worth-grid">
+          <div class="card worth-card">
+            <span class="wc-emoji">🔒</span>
+            <h3>Locked layouts</h3>
+            <p>Every proposal starts as a copy of a master. Fonts, colours, spacing and standing wording come from the master, so the brand cannot drift.</p>
+            <span class="payoff">Brand stays fixed</span>
+          </div>
+          <div class="card worth-card">
+            <span class="wc-emoji">📏</span>
+            <h3>Text that fits the box</h3>
+            <p>Length limits per box, and an automatic check before saving: overflowing text, footers that don't match their page, leftover wording from the old proposal.</p>
+            <span class="payoff">Checked before it saves</span>
+          </div>
+          <div class="card worth-card">
+            <span class="wc-emoji">🖼️</span>
+            <h3>The project's own pictures</h3>
+            <p>Inspiration and site photos are pulled from the project folder into the numbered image slots, in reading order. Any slot it can't fill is flagged, not faked.</p>
+            <span class="payoff">No stock filler</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SOURCE MAP -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">Accuracy you can check</p>
+        <h2 class="loud-h2">Every figure, traced to its source</h2>
+        <p class="lead-in">Each run hands the team a searchable source map: every fact and price on the page, the document it came from, and the working. Anything that needed a judgement call is highlighted for a person to look at first.</p>
+
+        <figure class="proof-figure">
+          <div class="proof-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="lbl">Source map · Proposal V2</span></div>
+          <div class="mock mock-map">
+            <div class="search"><span>🔍 Search the source map…</span><b>14 rows to check</b></div>
+            <table>
+              <thead><tr><th>On the page</th><th>Figure</th><th>Where it came from</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Kitchen and dining</td><td class="amt">$48,200</td><td class="src">Estimate sheet, rows 12–19, rounded to the nearest $100</td><td><span class="ok">Matches</span></td></tr>
+                <tr><td>Structural work</td><td class="amt">$27,800</td><td class="src">Estimate sheet, row 7. Meeting notes mention a higher figure</td><td><span class="flag">Check</span></td></tr>
+                <tr><td>Total before tax</td><td class="amt">$184,500</td><td class="src">Sum of the rounded rows above, reconciled to the estimate total</td><td><span class="ok">Matches</span></td></tr>
+                <tr class="check"><td>"New skylights"</td><td class="amt">n/a</td><td class="src">Not in the estimate, and the listing photo shows skylights already there. Left off the page</td><td><span class="flag">Check</span></td></tr>
+                <tr><td>Design direction, image 7</td><td class="amt">n/a</td><td class="src">Inspiration folder, the homeowners' own photo of their entry</td><td><span class="ok">Placed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption><b>Illustration, figures are examples, not real ones.</b> The real source map is a page the team opens after each run. It shows where every number came from, so a review means checking the highlighted rows, not re-reading the whole proposal.</figcaption>
+        </figure>
+
+        <div class="grid grid-3 worth-grid">
+          <div class="card worth-card">
+            <span class="wc-emoji">👀</span>
+            <h3>Source files are read only</h3>
+            <p>The assistant never writes back to the studio's Drive or the estimate spreadsheet. Its only output is the new Canva version.</p>
+            <span class="payoff">Nothing overwritten</span>
+          </div>
+          <div class="card worth-card">
+            <span class="wc-emoji">🙅</span>
+            <h3>Internal numbers stay internal</h3>
+            <p>Cost and profit columns in the estimate are never shown on a homeowner's page, by a fixed rule the team can't switch off by accident.</p>
+            <span class="payoff">Fixed rule</span>
+          </div>
+          <div class="card worth-card">
+            <span class="wc-emoji">✋</span>
+            <h3>A person sends it</h3>
+            <p>Nothing goes to a homeowner automatically. The team reviews the draft, adjusts it in Canva like any other design, and sends it themselves.</p>
+            <span class="payoff">Human sign-off</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. THE TEAM OWNS IT -->
+    <section class="section tint">
+      <div class="container">
+        <h2 class="loud-h2">The team owns it</h2>
+        <p class="lead-in">It runs on the studio's own AI account, with their own Canva and Google Drive. They change how it behaves in plain words, and every change is logged so a good version can always be restored.</p>
+
+        <div class="flow">
+          <div class="flow-step">
+            <span class="emoji">🗣️</span>
+            <h3>"Create the proposal for 12 Example Street"</h3>
+            <p>That's the whole request. It finds the project folder and the Canva folder by name.</p>
+          </div>
+          <div class="flow-step">
+            <span class="emoji">📝</span>
+            <h3>"Always call it a mudroom"</h3>
+            <p>Standing preferences are saved as house rules and apply from the next run.</p>
+          </div>
+          <div class="flow-step">
+            <span class="emoji">↩️</span>
+            <h3>A known-good version, always</h3>
+            <p>Each release is versioned. If quality slips after the team's own edits, one step puts it back.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CANVA LIMITS -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">What I learned building it</p>
+        <h2 class="loud-h2">The Canva limits I design around</h2>
+        <p class="lead-in">Driving Canva automatically works well, but it has edges. Knowing them up front is what keeps the output publication-ready.</p>
+
+        <div class="limits">
+          <div class="limit">
+            <h3>Replacing text can wipe its formatting</h3>
+            <p>A straight swap of a whole text box loses bold, line breaks and mixed styles. <b>I apply text one formatted run at a time</b>, so headings, emphasis and line breaks survive.</p>
+          </div>
+          <div class="limit">
+            <h3>Previews can be out of date after a save</h3>
+            <p>A page thumbnail sometimes still shows the old version. <b>The checks read the saved text itself</b>, not just the picture.</p>
+          </div>
+          <div class="limit">
+            <h3>Uploaded images have a short window</h3>
+            <p>An image handed to Canva has to be placed within roughly half an hour. <b>Pictures are uploaded last</b>, right before they go into their slots.</p>
+          </div>
+          <div class="limit">
+            <h3>Some fine alignment is still done by eye</h3>
+            <p>Things like the dotted leaders in a price list don't measure reliably from outside the editor. <b>Those are flagged for a quick look</b> rather than guessed.</p>
+          </div>
+          <div class="limit">
+            <h3>Templates change when people change them</h3>
+            <p>Adding or moving pages in a master changes what the assistant expects. <b>Wording, photos, fonts and notes</b> can change freely; a new page layout is a small update to the system.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-section center">
+      <div class="container">
+        <h2 class="loud-h2">Want your team producing on-brand designs without a designer in the loop?</h2>
+        <p class="section-sub">If your proposals, reports or social posts are built in Canva by hand, I can turn your existing designs into a system your team fills from structured inputs, with your brand locked and your copy checked. Let's talk about what that looks like for you.</p>
+        <a class="btn btn-lg" href="https://calendly.com/harshan-flowlamina/30min" target="_blank" rel="noopener">Book a call</a>
+        <p class="contact-lines">Or email <a href="mailto:harshan@flowlamina.com">harshan@flowlamina.com</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo-sm.png" alt="" width="26" height="26">
+        <span>Flowlamina</span>
+      </a>
+      <p>© Flowlamina</p>
+      <div class="footer-links">
+        <a href="/resources/">Resources</a>
+        <a href="https://www.youtube.com/@hkaiautomate" target="_blank" rel="noopener">YouTube</a>
+        <a href="mailto:harshan@flowlamina.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Email address copied</div>
+  <script>
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
+      a.addEventListener('click', () => {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText('harshan@flowlamina.com').then(() => {
+          toast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+        });
+      });
+    });
+  </script>
+
+  <!-- GoatCounter — privacy-friendly page-view counts, no cookies. -->
+  <script data-goatcounter="https://flowlamina.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+</body>
+</html>
