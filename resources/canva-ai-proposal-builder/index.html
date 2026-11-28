@@ -162,6 +162,15 @@
     .mock-map .search span { font-size: 0.86rem; color: var(--ink-soft); border: 1px solid var(--green-100); border-radius: 8px; padding: 0.4rem 0.8rem; min-width: 14rem; }
     .mock-map .search b { font-size: 0.86rem; color: var(--green-900); }
 
+
+    /* real redacted pages */
+    .pages-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.8rem, 2vw, 1.6rem); padding: clamp(0.8rem, 2.4vw, 1.8rem); background: #EEF1EE; }
+    .pages-grid figure { margin: 0; text-align: left; min-width: 0; }
+    .pages-grid img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 6px 20px rgba(0,0,0,0.14); background: #fff; }
+    .pages-grid figcaption { border: 0; padding: 0.7rem 0.2rem 0; font-size: 0.95rem; line-height: 1.5; color: var(--ink-soft); max-width: none; }
+    .pages-grid figcaption b { color: var(--ink); }
+    @media (max-width: 640px) { .pages-grid { grid-template-columns: minmax(0, 1fr); } }
+
     /* worth cards */
     .worth-grid { margin-top: 2.6rem; }
     .worth-card { text-align: center; }
@@ -231,6 +240,38 @@
           <div class="mini-stat"><span class="n">4 → 2</span><span class="l">past proposals turned into two master templates</span></div>
           <div class="mini-stat"><span class="n">0</span><span class="l">original designs ever edited</span></div>
         </div>
+      </div>
+    </section>
+
+
+    <!-- 2b. THE REAL THING -->
+    <section class="section" style="padding-top: 1.2rem;">
+      <div class="container">
+        <h2 class="loud-h2">The real thing</h2>
+        <p class="lead-in">Four pages from a real draft, exactly as the assistant built them in the studio's Canva design. Only names, the logo, contact details, faces, the street and the prices are blurred.</p>
+
+        <figure class="proof-figure">
+          <div class="proof-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="lbl">Canva · Design Build Proposal · AI draft, redacted</span></div>
+          <div class="pages-grid">
+            <figure>
+              <img src="page-welcome.jpg" width="1100" height="1424" loading="lazy" alt="Real proposal page: a welcome letter to the homeowners written in the studio's voice from the meeting notes, beside a kitchen photo. Names, address, a local park, the signature and the owners' photo are blurred.">
+              <figcaption><b>Welcome letter.</b> Written from the meeting notes, in the studio's voice, using the homeowners' own words about how they want to live.</figcaption>
+            </figure>
+            <figure>
+              <img src="page-scope.jpg" width="1100" height="1424" loading="lazy" alt="Real proposal page: the project scope in four boxed sections, rear addition and basement, open main-floor living, bedrooms baths and attic office, systems and exterior renewal.">
+              <figcaption><b>Project scope.</b> Four plain-English sections drawn from the estimate and the meeting notes, each fitted to its box in the master layout.</figcaption>
+            </figure>
+            <figure>
+              <img src="page-design-direction.jpg" width="1100" height="1424" loading="lazy" alt="Real proposal page: six numbered design-direction images placed from the project's inspiration folder, with a short paragraph for each pair. The street name is blurred.">
+              <figcaption><b>Design direction.</b> Six pictures placed from the project's inspiration folder into the numbered slots, with the copy written to match each pair.</figcaption>
+            </figure>
+            <figure>
+              <img src="page-investment.jpg" width="1100" height="1424" loading="lazy" alt="Real proposal page: the estimated costs page with scope lines, allowances and design-build services, laid out with dotted leaders. Every dollar figure is blurred.">
+              <figcaption><b>Investment page.</b> Every line rounded from the estimate spreadsheet and reconciled to its total in the source map. Figures blurred here.</figcaption>
+            </figure>
+          </div>
+          <figcaption><b>A real trial draft, unedited apart from the redaction.</b> The layout, fonts, colours and photography are the studio's own master template; the words, picture choices and figures were filled in by the assistant from the project folder.</figcaption>
+        </figure>
       </div>
     </section>
 
