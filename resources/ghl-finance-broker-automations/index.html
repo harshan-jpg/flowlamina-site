@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>38 GoHighLevel automations for a finance brokerage | Flowlamina case study</title>
+  <meta name="description" content="A case study: client follow-up, broker alerts, an AI reply assistant and a referral partner portal for a finance brokerage with two brands, all built inside its own GoHighLevel accounts and switched on one at a time with the owner's approval.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://flowlamina.com/resources/ghl-finance-broker-automations/">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="38 GoHighLevel automations for a finance brokerage | Flowlamina case study">
+  <meta property="og:description" content="Client follow-up, broker alerts, an AI reply assistant and a partner portal for a two-brand finance brokerage, built inside its own GoHighLevel accounts.">
+  <meta property="og:url" content="https://flowlamina.com/resources/ghl-finance-broker-automations/">
+  <meta property="og:image" content="https://flowlamina.com/assets/og-card.png">
+  <meta property="og:site_name" content="Flowlamina">
+  <meta property="og:locale" content="en_AU">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .cs-hero { padding: 6.5rem 0 2.4rem; }
+    .cs-hero .lede { max-width: 46rem; }
+    .cs-meta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.7rem; }
+    .cs-tag {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em;
+      color: var(--green-700); background: var(--mint);
+      border: 1px solid var(--green-100); border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+    }
+    .back-link { display: block; margin-bottom: 1.4rem; font-weight: 600; font-size: 0.92rem; }
+
+    .hero-money {
+      font-weight: 850; letter-spacing: -0.03em; line-height: 1.0;
+      font-size: clamp(2.5rem, 7.4vw, 4.7rem); max-width: 17ch; margin-top: 0.3rem;
+    }
+    .hero-money .amt { color: var(--green-700); }
+    .hero-emph {
+      margin-top: 1.4rem; max-width: 46ch;
+      font-size: clamp(1.05rem, 2.6vw, 1.35rem); font-weight: 600; line-height: 1.45; color: var(--ink);
+    }
+    .hero-emph b { color: var(--green-700); }
+
+    .loud-h2 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.06; letter-spacing: -0.02em; }
+    .lead-in { font-size: clamp(1.1rem, 2.4vw, 1.32rem); color: var(--ink-soft); max-width: 54ch; margin-top: 1rem; line-height: 1.5; }
+
+    .mini-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; margin-top: 0.4rem; }
+    .mini-stat {
+      flex: 1 1 200px; max-width: 250px;
+      background: var(--paper); border: 1px solid var(--green-100); border-radius: var(--radius);
+      padding: 1.7rem 1.2rem; box-shadow: 0 8px 24px rgba(27, 67, 50, 0.06);
+    }
+    .mini-stat .n { display: block; font-size: clamp(2rem, 4.6vw, 2.9rem); font-weight: 800; color: var(--green-700); line-height: 1; letter-spacing: -0.01em; }
+    .mini-stat .l { display: block; margin: 0.5rem auto 0; font-size: 0.92rem; color: var(--ink-soft); max-width: 19ch; }
+
+    .flow { display: flex; align-items: stretch; gap: 0.5rem; margin-top: 2.8rem; flex-wrap: wrap; }
+    .flow-step {
+      flex: 1 1 220px; background: var(--paper); border: 1px solid var(--green-100);
+      border-radius: var(--radius); padding: 1.8rem 1.4rem; text-align: center;
+      box-shadow: 0 8px 24px rgba(27, 67, 50, 0.06);
+    }
+    .flow-step .emoji { font-size: 2.6rem; display: block; line-height: 1; margin-bottom: 0.9rem; }
+    .flow-step h3 { font-size: 1.12rem; }
+    .flow-step p { color: var(--ink-soft); font-size: 0.98rem; margin-top: 0.5rem; line-height: 1.5; }
+    .flow-arrow { align-self: center; color: var(--green-500); font-size: 2.2rem; font-weight: 700; padding: 0 0.3rem; }
+    @media (max-width: 760px) {
+      .flow { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); padding: 0.2rem 0; align-self: center; }
+    }
+
+    .proof-figure {
+      margin: 2.2rem 0 0; border: 1px solid var(--green-100); border-radius: var(--radius);
+      overflow: hidden; background: var(--paper); box-shadow: 0 12px 34px rgba(27, 67, 50, 0.09);
+      width: min(92vw, 1120px); margin-left: calc(50% - min(46vw, 560px));
+    }
+    .proof-bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1rem; background: var(--paper); border-bottom: 1px solid var(--green-100); }
+    .proof-bar i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .proof-bar i.r { background: #E0655A; } .proof-bar i.y { background: #E0A94A; } .proof-bar i.g { background: #57A877; }
+    .proof-bar .lbl { font-family: ui-monospace, Menlo, monospace; font-size: 0.86rem; color: var(--ink-soft); margin-left: 0.4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .proof-figure > figcaption { padding: 1.05rem 1.25rem; font-size: 1rem; color: var(--ink-soft); border-top: 1px solid var(--green-100); line-height: 1.6; max-width: 72ch; margin-inline: auto; }
+    .proof-figure > figcaption b { color: var(--ink); font-weight: 650; }
+
+    .diagram-wrap { overflow-x: auto; background: #fff; padding: 0.8rem 0.4rem; }
+    .diagram-wrap svg { display: block; width: 100%; min-width: 760px; height: auto; margin: 0 auto; }
+
+    /* ===== ORIGINAL MOCKUPS (not real screenshots) ===== */
+    .mock { text-align: left; background: #fff; color: var(--ink); }
+
+    /* loan timeline */
+    .mock-tl { padding: 1.5rem clamp(0.9rem, 3vw, 2rem) 1.7rem; }
+    .tl-head { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: baseline; margin-bottom: 1.1rem; }
+    .tl-head b { font-size: 1.05rem; }
+    .tl-head span { font-size: 0.86rem; color: var(--ink-soft); }
+    .tl { display: grid; gap: 0.6rem; }
+    .tl-row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: 0.9rem; align-items: center; border: 1px solid #E6ECE7; border-radius: 12px; padding: 0.75rem 0.95rem; }
+    .tl-when { font-weight: 800; color: var(--green-700); font-size: 0.95rem; }
+    .tl-what { min-width: 0; }
+    .tl-what b { display: block; font-size: 0.98rem; }
+    .tl-what span { display: block; font-size: 0.86rem; color: var(--ink-soft); margin-top: 0.15rem; line-height: 1.4; }
+    .pill { display: inline-block; font-size: 0.74rem; font-weight: 700; border-radius: 999px; padding: 0.2rem 0.6rem; white-space: nowrap; }
+    .pill.sms { color: #1D5E8A; background: #E3F0F9; }
+    .pill.task { color: #8A5A00; background: #FFE9A8; }
+    .pill.on { color: var(--green-700); background: var(--mint); border: 1px solid var(--green-100); }
+    .pill.off { color: #5B6660; background: #EEF1EE; }
+    @media (max-width: 640px) {
+      .tl-row { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+      .tl-row .pill { justify-self: start; }
+    }
+
+    /* routing */
+    .mock-route { padding: 1.5rem clamp(0.9rem, 3vw, 2rem) 1.7rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+    .rt { border: 1px solid #E6ECE7; border-radius: 12px; padding: 1rem 1.05rem; min-width: 0; }
+    .rt .q { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); }
+    .rt b { display: block; font-size: 1.02rem; margin-top: 0.45rem; }
+    .rt p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.5; margin-top: 0.35rem; }
+    .rt.key { border: 2px solid var(--green-700); background: #F5FAF6; }
+    @media (max-width: 760px) { .mock-route { grid-template-columns: minmax(0, 1fr); } }
+
+    /* chat */
+    .mock-chat { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+    .thread { background: #F3F5F3; padding: 1.4rem clamp(0.9rem, 3vw, 1.8rem); display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; }
+    .bub { max-width: min(30rem, 88%); padding: 0.75rem 0.95rem; border-radius: 16px; font-size: 0.95rem; line-height: 1.5; }
+    .bub.out { align-self: flex-end; background: var(--green-700); color: #fff; border-bottom-right-radius: 4px; }
+    .bub.in { align-self: flex-start; background: #fff; border: 1px solid #E1E7E2; border-bottom-left-radius: 4px; }
+    .bub small { display: block; font-size: 0.72rem; opacity: 0.8; margin-bottom: 0.25rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .sys { align-self: center; font-size: 0.78rem; color: var(--ink-soft); background: #fff; border: 1px dashed #C9D4CC; border-radius: 999px; padding: 0.25rem 0.8rem; }
+    .chat-side { border-left: 1px solid var(--green-100); padding: 1.4rem 1.3rem; min-width: 0; }
+    .chat-side .np-head { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+    .act { margin-top: 0.7rem; border: 1px solid #E6ECE7; border-radius: 10px; padding: 0.7rem 0.85rem; font-size: 0.9rem; line-height: 1.45; }
+    .act b { display: block; }
+    .act span { color: var(--ink-soft); }
+    @media (max-width: 760px) { .mock-chat { grid-template-columns: minmax(0, 1fr); } .chat-side { border-left: none; border-top: 1px solid var(--green-100); } }
+
+    /* portal board */
+    .mock-portal { padding: 1.3rem clamp(0.8rem, 2.6vw, 1.8rem) 1.6rem; }
+    .pt-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem; align-items: center; margin-bottom: 1rem; }
+    .pt-top b { font-size: 1.05rem; }
+    .pt-fees { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .pt-fees span { font-size: 0.84rem; border: 1px solid var(--green-100); border-radius: 10px; padding: 0.4rem 0.75rem; background: #F5FAF6; }
+    .pt-fees span b { font-size: 0.95rem; color: var(--green-700); }
+    .board-scroll { overflow-x: auto; }
+    .board { display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 0.7rem; min-width: 800px; }
+    .col { background: #F3F5F3; border-radius: 12px; padding: 0.7rem; }
+    .col h4 { font-size: 0.74rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 0.6rem; }
+    .kc { background: #fff; border: 1px solid #E1E7E2; border-radius: 10px; padding: 0.65rem 0.7rem; font-size: 0.86rem; line-height: 1.45; margin-top: 0.5rem; }
+    .kc b { display: block; font-size: 0.93rem; }
+    .kc span { display: block; color: var(--ink-soft); }
+    .kc .fee { color: var(--green-700); font-weight: 700; }
+
+    /* tables */
+    .mock-map { padding: 1.4rem clamp(0.8rem, 3vw, 2rem) 1.6rem; overflow-x: auto; }
+    .mock-map table { width: 100%; min-width: 700px; border-collapse: collapse; font-size: 0.92rem; }
+    .mock-map th { text-align: left; font-size: 0.74rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); padding: 0.55rem 0.7rem; border-bottom: 2px solid var(--green-100); }
+    .mock-map td { padding: 0.65rem 0.7rem; border-bottom: 1px solid #EDF1EE; vertical-align: top; line-height: 1.45; }
+    .mock-map td.src { color: var(--ink-soft); }
+
+    /* settings */
+    .mock-set { padding: 1.4rem clamp(0.9rem, 3vw, 2rem) 1.6rem; display: grid; gap: 0.6rem; max-width: 46rem; margin: 0 auto; }
+    .set-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: center; border: 1px solid #E6ECE7; border-radius: 12px; padding: 0.8rem 1rem; }
+    .set-row b { display: block; font-size: 0.98rem; }
+    .set-row span.h { display: block; font-size: 0.86rem; color: var(--ink-soft); margin-top: 0.15rem; line-height: 1.4; }
+    .val { font-size: 0.86rem; font-weight: 700; border: 1px solid #C9D4CC; border-radius: 8px; padding: 0.35rem 0.7rem; background: #fff; white-space: nowrap; }
+    @media (max-width: 560px) { .set-row { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; } .val { justify-self: start; } }
+
+    /* worth cards */
+    .worth-grid { margin-top: 2.6rem; }
+    .worth-card { text-align: center; }
+    .worth-card .wc-emoji { font-size: 2.2rem; display: block; line-height: 1; margin-bottom: 0.9rem; }
+    .worth-card h3 { font-size: 1.15rem; }
+    .worth-card p { color: var(--ink-soft); margin-top: 0.6rem; line-height: 1.55; }
+    .worth-card .payoff {
+      display: inline-block; margin-top: 1rem; font-weight: 700; font-size: 0.9rem;
+      color: var(--green-700); background: var(--mint); border: 1px solid var(--green-100);
+      border-radius: 999px; padding: 0.35rem 0.85rem;
+    }
+
+    main .container { text-align: center; }
+    .hero-money, .cs-hero .lede, .hero-emph, .lead-in, .section-sub { margin-left: auto; margin-right: auto; }
+    .cs-meta, .mini-stats, .flow { justify-content: center; }
+  </style>
+</head>
+<body>
+
+  <header class="nav-wrap">
+    <nav class="container nav">
+      <a class="brand" href="/">
+        <img src="/assets/logo-sm.png" alt="" width="34" height="34">
+        <span>Flowlamina</span>
+      </a>
+      <div class="nav-links">
+        <a href="/#services">Services</a>
+        <a href="/resources/">Resources</a>
+        <a href="https://www.youtube.com/@hkaiautomate" target="_blank" rel="noopener">YouTube</a>
+        <a class="btn btn-small" href="https://calendly.com/harshan-flowlamina/30min" target="_blank" rel="noopener">Book a call</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 1. HERO -->
+    <section class="cs-hero">
+      <div class="container">
+        <a class="back-link" href="/resources/">← All resources</a>
+        <p class="eyebrow">Case study · GoHighLevel for finance brokers</p>
+        <h1 class="hero-money">38 automations for a finance brokerage, <span class="amt">all inside its own GoHighLevel</span></h1>
+        <p class="lede">A finance brokerage runs two brands: an established asset-finance business and a new home-loan business. I built the follow-up, the broker alerts, an AI reply assistant and a referral partner portal across <strong>both of its GoHighLevel accounts</strong>, on top of the loan data it already had.</p>
+        <p class="hero-emph">Everything was built as a draft and tested on dummy records. <b>Nothing is switched on until the owner approves it</b>, one automation at a time.</p>
+        <div class="cs-meta">
+          <span class="cs-tag">GoHighLevel</span>
+          <span class="cs-tag">Finance broking</span>
+          <span class="cs-tag">SMS + email</span>
+          <span class="cs-tag">AI replies</span>
+          <span class="cs-tag">Partner portal</span>
+          <span class="cs-tag">Details sanitised · no client data</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. METRICS -->
+    <section class="section" style="padding-top: 0.6rem;">
+      <div class="container">
+        <div class="mini-stats">
+          <div class="mini-stat"><span class="n">38</span><span class="l">workflows built across the two accounts</span></div>
+          <div class="mini-stat"><span class="n">2</span><span class="l">brands, each in its own GoHighLevel account</span></div>
+          <div class="mini-stat"><span class="n">9</span><span class="l">switched on so far, one at a time, the rest waiting on sign-off</span></div>
+          <div class="mini-stat"><span class="n">22 / 22</span><span class="l">AI test conversations handled correctly before it went on</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HOW IT FITS -->
+    <section class="section" style="padding-top: 1.2rem;">
+      <div class="container">
+        <h2 class="loud-h2">How it fits together</h2>
+        <p class="lead-in">The brokers keep working in their loan software. Loans flow into GoHighLevel on their own, and GoHighLevel does the rest: messages to clients, tasks and alerts to brokers, and a live view for referral partners.</p>
+
+        <figure class="proof-figure">
+          <div class="proof-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="lbl">System map · left to right</span></div>
+          <div class="diagram-wrap">
+            <svg viewBox="0 0 1120 430" role="img" aria-label="Diagram, left to right: the asset-finance loan software and the home-loan software feed loans into two GoHighLevel accounts, one per brand, which pass cross-sell offers between them. GoHighLevel sends texts and emails to clients, call tasks and alerts to brokers, and feeds a referral partner portal.">
+              <defs>
+                <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2D6A4F"></path></marker>
+              </defs>
+              <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+                <text x="140" y="34" text-anchor="middle" fill="#2D6A4F" font-size="14" font-weight="700" letter-spacing="1.5">LOAN SOFTWARE</text>
+                <text x="560" y="34" text-anchor="middle" fill="#2D6A4F" font-size="14" font-weight="700" letter-spacing="1.5">GOHIGHLEVEL</text>
+                <text x="960" y="34" text-anchor="middle" fill="#2D6A4F" font-size="14" font-weight="700" letter-spacing="1.5">WHO IT REACHES</text>
+
+                <rect x="30" y="80" width="220" height="104" rx="14" fill="#1b4332"></rect>
+                <text x="50" y="112" fill="#fff" font-size="15" font-weight="750">Asset-finance loan system</text>
+                <text x="50" y="136" fill="#D7EBDD" font-size="13">Loans, applicants, brokers,</text>
+                <text x="50" y="155" fill="#D7EBDD" font-size="13">referrers, settlement dates</text>
+
+                <rect x="30" y="246" width="220" height="86" rx="14" fill="#1b4332"></rect>
+                <text x="50" y="278" fill="#fff" font-size="15" font-weight="750">Home-loan software</text>
+                <text x="50" y="302" fill="#D7EBDD" font-size="13">Settled home loans</text>
+
+                <path d="M250,132 L396,132" fill="none" stroke="#2D6A4F" stroke-width="2.4" marker-end="url(#ar)"></path>
+                <text x="323" y="122" text-anchor="middle" fill="#414e47" font-size="12" font-style="italic">syncs by itself</text>
+                <path d="M250,289 L396,289" fill="none" stroke="#2D6A4F" stroke-width="2.4" marker-end="url(#ar)"></path>
+
+                <rect x="400" y="56" width="320" height="330" rx="22" fill="#F1F4F1" stroke="#2D6A4F" stroke-width="2.6"></rect>
+                <rect x="424" y="80" width="272" height="112" rx="14" fill="#fff" stroke="#47946F" stroke-width="2"></rect>
+                <text x="444" y="110" fill="#1b4332" font-size="15" font-weight="800">Asset finance account</text>
+                <text x="444" y="134" fill="#414e47" font-size="13">35 workflows · every loan as its</text>
+                <text x="444" y="153" fill="#414e47" font-size="13">own record, linked to its client,</text>
+                <text x="444" y="172" fill="#414e47" font-size="13">broker and referrer</text>
+
+                <path d="M560,192 L560,244" fill="none" stroke="#2D6A4F" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#ar)" marker-start="url(#ar)"></path>
+                <text x="572" y="223" fill="#2D6A4F" font-size="12.5" font-weight="650">cross-sell offers</text>
+
+                <rect x="424" y="248" width="272" height="112" rx="14" fill="#fff" stroke="#47946F" stroke-width="2"></rect>
+                <text x="444" y="278" fill="#1b4332" font-size="15" font-weight="800">Home lending account</text>
+                <text x="444" y="302" fill="#414e47" font-size="13">3 workflows · review request and</text>
+                <text x="444" y="321" fill="#414e47" font-size="13">an introduction back to the</text>
+                <text x="444" y="340" fill="#414e47" font-size="13">asset-finance brand</text>
+
+                <path d="M720,120 L866,120" fill="none" stroke="#2D6A4F" stroke-width="2.4" marker-end="url(#ar)"></path>
+                <path d="M720,221 L866,221" fill="none" stroke="#2D6A4F" stroke-width="2.4" marker-end="url(#ar)"></path>
+                <path d="M720,322 L866,322" fill="none" stroke="#2D6A4F" stroke-width="2.4" marker-end="url(#ar)"></path>
+
+                <rect x="870" y="80" width="220" height="80" rx="14" fill="#fff" stroke="#DBE5DD" stroke-width="1.5"></rect>
+                <text x="890" y="112" fill="#1f2a25" font-size="15" font-weight="750">💬 Clients</text>
+                <text x="890" y="136" fill="#414e47" font-size="13">Texts and emails, on time</text>
+
+                <rect x="870" y="181" width="220" height="80" rx="14" fill="#fff" stroke="#2D6A4F" stroke-width="2"></rect>
+                <text x="890" y="213" fill="#1f2a25" font-size="15" font-weight="750">📞 Brokers</text>
+                <text x="890" y="237" fill="#414e47" font-size="13">Call tasks and alert emails</text>
+
+                <rect x="870" y="282" width="220" height="80" rx="14" fill="#fff" stroke="#DBE5DD" stroke-width="1.5"></rect>
+                <text x="890" y="314" fill="#1f2a25" font-size="15" font-weight="750">🤝 Referral partners</text>
+                <text x="890" y="338" fill="#414e47" font-size="13">Their own portal</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption><b>Illustration of the real setup.</b> The loan software stays the source of truth for people and loans. GoHighLevel holds each loan as its own record, so a client with two loans is followed up on each one separately.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. THE SIMPLE IDEA -->
+    <section class="section tint">
+      <div class="container">
+        <h2 class="loud-h2">The simple idea</h2>
+        <p class="lead-in">A broker's best leads are the clients they have already settled. The system makes sure none of them is forgotten.</p>
+
+        <div class="flow">
+          <div class="flow-step">
+            <span class="emoji">🏁</span>
+            <h3>1. A loan settles</h3>
+            <p>The settlement date, loan type, term and broker arrive in GoHighLevel from the loan software.</p>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step">
+            <span class="emoji">📅</span>
+            <h3>2. GoHighLevel counts the days</h3>
+            <p>Each loan gets the right message at the right time, and skips the ones that don't suit that loan.</p>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step">
+            <span class="emoji">📞</span>
+            <h3>3. The right broker gets the call</h3>
+            <p>When a client shows interest, the broker on that loan gets a call task and an alert. Nobody watches an inbox.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOAN TIMELINE -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">Client follow-up</p>
+        <h2 class="loud-h2">Every settled loan has a plan</h2>
+        <p class="lead-in">Follow-up runs off each loan's own dates. Rules decide who is skipped, so a commercial client never gets a consumer message and a short loan never gets a refinance offer.</p>
+
+        <figure class="proof-figure">
+          <div class="proof-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="lbl">One loan · what happens after settlement</span></div>
+          <div class="mock mock-tl">
+            <div class="tl-head"><b>Car loan · 5 year term · balloon at the end</b><span>Example loan, invented</span></div>
+            <div class="tl">
+              <div class="tl-row"><span class="tl-when">90 days</span><div class="tl-what"><b>Referral ask</b><span>Repeats once a year after that.</span></div><span class="pill sms">Text</span></div>
+              <div class="tl-row"><span class="tl-when">12 months</span><div class="tl-what"><b>Refinance review offer</b><span>Skipped for short loan terms.</span></div><span class="pill sms">Text</span></div>
+              <div class="tl-row"><span class="tl-when">18 months</span><div class="tl-what"><b>Other finance the business offers</b><span>Consumer loans only. Commercial loans get their own cash flow and equipment messages instead.</span></div><span class="pill sms">Text</span></div>
+              <div class="tl-row"><span class="tl-when">3 years</span><div class="tl-what"><b>Vehicle upgrade check-in</b><span>Consumer car loans only.</span></div><span class="pill sms">Text</span></div>
+              <div class="tl-row"><span class="tl-when">180 days before the balloon</span><div class="tl-what"><b>Balloon reminder</b><span>Only loans that have a balloon. A second reminder goes 30 days before.</span></div><span class="pill sms">Text</span></div>
+              <div class="tl-row"><span class="tl-when">90 days before the balloon</span><div class="tl-what"><b>Broker rings the client</b><span>A call task and an alert email with the client's details.</span></div><span class="pill task">Call task</span></div>
+            </div>
+          </div>
+          <figcaption><b>Illustration, invented loan.</b> Marketing messages only go out in daytime hours. A STOP reply ends them. Seasonal sends, such as end of financial year and Christmas, start by adding one tag to the people who should get them.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6. ROUTING -->
+    <section class="section tint">
+      <div class="container">
+        <p class="eyebrow">Getting it to the right person</p>
+        <h2 class="loud-h2">The right broker, with a fallback</h2>
+        <p class="lead-in">Every alert answers one question first: whose client is this? The answer comes from the loan record, so nobody assigns anything by hand.</p>
+
+        <figure class="proof-figure">
+          <div class="proof-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="lbl">How an alert finds its broker</span></div>
+          <div class="mock mock-route">
+            <div class="rt key">
+              <span class="q">First choice</span>
+              <b>The broker on the loan</b>
+              <p>The loan is linked to the broker who wrote it. That broker gets the call task and the alert email.</p>
+            </div>
+            <div class="rt">
+              <span class="q">If that broker has no login</span>
+              <b>The fallback owner</b>
+              <p>The task goes to one named person, held in a single setting, so a lead never sits unassigned.</p>
+            </div>
+            <div class="rt">
+              <span class="q">If the client goes quiet</span>
+              <b>A no-reply alert</b>
+              <p>After a set number of unanswered texts, the broker is told once. It resets when the client replies.</p>
+            </div>
+          </div>
+          <figcaption><b>Illustration of the real routing.</b> I checked each route by looking at who the task was actually assigned to on the record, not only at whether the workflow ran.</figcaption>
+        </figure>
+
+        <div class="grid grid-3 worth-grid">
+          <div class="card worth-card">
+            <span class="wc-emoji">🧾</span>
+            <h3>New referral alert</h3>
+            <p>A partner refers a client. The broker gets a call task due the next working day and an email with the client's details. The partner gets a confirmation.</p>
+            <span class="payoff">Live</span>
+          </div>
+          <div class="card worth-card">
+            <span class="wc-emoji">🙋</span>
+            <h3>Interest alert</h3>
+            <p>A client replies that they want a look at their loan. The broker gets a task and an alert within a minute, with a note of what was said.</p>
+            <span class="payoff">Live</span>
+          </div>
+          <div class="card worth-card">
+            <span class="wc-emoji">🛟</span>
+            <h3>Hand-over alert</h3>
+            <p>A complaint, hardship or anything sensitive goes straight to a person, with nothing sent to the client.</p>
+            <span class="payoff">Live</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. AI REPLY -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">AI replies, on a short lead</p>
+        <h2 class="loud-h2">It answers the easy part and books the broker in</h2>
+        <p class="lead-in">When a client texts back, the assistant waits half a minute so a burst of texts gets one answer, reads the conversation, then does one of four things: answer a simple question, flag interest, hand over, or stay silent.</p>
+
+        <figure class="proof-figure">
+          <div class="proof-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="lbl">GoHighLevel · conversation</span></div>
+          <div class="mock mock-chat">
+            <div class="thread">
+              <div class="bub out"><small>12-month review text</small>Hi Sam, it's been about a year since we set up your car loan. If you're still paying it off, I'm happy to see whether there's a better deal out there. Want me to take a look?</div>
+              <div class="bub in">Yeah maybe. How much would I save?</div>
+              <span class="sys">assistant waits 30 seconds, reads the thread</span>
+              <div class="bub out"><small>AI reply</small>It depends on your current loan, so I can't give you a figure over text. I'll give you a call and run the numbers with you.</div>
+              <span class="sys">marked as interested · assistant steps back</span>
+            </div>
+            <div class="chat-side">
+              <div class="np-head">What happened in the CRM</div>
+              <div class="act"><b>📞 Call task created</b><span>For the broker on the loan, due the next working day.</span></div>
+              <div class="act"><b>✉️ Alert email sent</b><span>Client name and phone, to the broker.</span></div>
+              <div class="act"><b>🗒️ Note added</b><span>Why it was flagged and what was sent.</span></div>
+            </div>
+          </div>
+          <figcaption><b>Illustration, invented client and wording.</b> On a real test text the reply arrived in about 36 seconds. The assistant is on for a small pilot group only, and widens when the owner is happy with it.</figcaption>
+        </figure>
+
+        <div class="grid grid-3 worth-grid">
+          <div class="card worth-card">
+            <span class="wc-emoji">🚫</span>
+            <h3>Hard limits for a regulated business</h3>
+            <p>It never quotes a rate, repayment, fee or saving, never suggests a loan will be approved and never gives credit advice.</p>
+            <span class="payoff">Fixed rules</span>
+          </div>
+          <div class="card worth-card">
+            <span class="wc-emoji">🔎</span>
+            <h3>Checked twice</h3>
+            <p>Every draft reply is checked again for figures, promises and links before it sends. If anything is off, a person is alerted and nothing goes out.</p>
+            <span class="payoff">Fails safe</span>
+          </div>
+          <div class="card worth-card">
+            <span class="wc-emoji">🧪</span>
+            <h3>Tested without texting anyone</h3>
+            <p>A test rig runs the live assistant on made-up conversations and records the result. 22 of 22 passed, including odd and off-topic replies.</p>
+            <span class="payoff">22 of 22</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TWO BRANDS -->
+    <section class="section tint">
+      <div class="container">
+        <p class="eyebrow">Two brands, one client base</p>
+        <h2 class="loud-h2">Each brand introduces the other</h2>
+        <p class="lead-in">Asset-finance clients hear about home loans. Home-loan clients are asked for a Google review, then introduced to the asset-finance side. One rule protects the people who send the business work.</p>
+
+        <div class="grid grid-3 worth-grid">
+          <div class="card worth-card">
+            <span class="wc-emoji">🏠</span>
+            <h3>Home-loan offers</h3>
+            <p>A launch text, a launch email and a home loan review offer for existing asset-finance clients, each sent once.</p>
+            <span class="payoff">Built, waiting on launch</span>
+          </div>
+          <div class="card worth-card">
+            <span class="wc-emoji">⭐</span>
+            <h3>Review, then introduction</h3>
+            <p>Three days after a home loan settles, a review request. Ninety days later, an introduction to the asset-finance brand.</p>
+            <span class="payoff">Built, waiting on launch</span>
+          </div>
+          <div class="card worth-card">
+            <span class="wc-emoji">🛡️</span>
+            <h3>The mortgage-broker rule</h3>
+            <p>Mark a referrer as a mortgage broker once. Every client they referred is then left out of home-loan offers, including new ones as they arrive.</p>
+            <span class="payoff">One tick, applied everywhere</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PARTNER PORTAL -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">Referral partners</p>
+        <h2 class="loud-h2">Partners see their own referrals, live</h2>
+        <p class="lead-in">Car dealers and other partners sign in, refer a client in under a minute, and watch each referral move through to settlement, with the fee they are owed. They see their own referrals and nobody else's.</p>
+
+        <figure class="proof-figure">
+          <div class="proof-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="lbl">Partner portal · My referrals</span></div>
+          <div class="mock mock-portal">
+            <div class="pt-top">
+              <b>Welcome back, Dana · Example Motors</b>
+              <div class="pt-fees"><span>Fees owed <b>$330</b></span><span>Fees paid <b>$1,100</b></span><span>Your contact <b>Alex, your broker</b></span></div>
+            </div>
+            <div class="board-scroll">
+              <div class="board">
+                <div class="col"><h4>New</h4><div class="kc"><b>Priya Nand</b><span>Referred 9 Dec</span><span>Broker: Alex</span></div></div>
+                <div class="col"><h4>With lender</h4><div class="kc"><b>Tom Avery</b><span>Referred 28 Nov</span><span>Broker: Alex</span></div></div>
+                <div class="col"><h4>Approved</h4><div class="kc"><b>Mia Corbett</b><span>Referred 20 Nov</span><span>Broker: Jo</span></div></div>
+                <div class="col"><h4>Awaiting settlement</h4><div class="kc"><b>Lewis Hart</b><span>Referred 11 Nov</span><span>Broker: Alex</span></div></div>
+                <div class="col"><h4>Settled</h4><div class="kc"><b>Zara Hollowmere</b><span>Settled 2 Dec</span><span class="fee">Fee $330 · due 16 Jan</span></div></div>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>Illustration, every name and figure is invented.</b> The board is read live from GoHighLevel each time the page loads, and the portal keeps no client data of its own. Partners never see a client's phone, email, loan amount or lender.</figcaption>
+        </figure>
+
+        <div class="grid grid-3 worth-grid">
+          <div class="card worth-card">
+            <span class="wc-emoji">💸</span>
+            <h3>Fees work themselves out</h3>
+            <p>A fixed fee or a percentage, set per partner on their contact. The portal shows what is owed, when it falls due and what has been paid.</p>
+            <span class="payoff">Set in the CRM</span>
+          </div>
+          <div class="card worth-card">
+            <span class="wc-emoji">🔑</span>
+            <h3>Access is one tag</h3>
+            <p>Add a tag to give a partner access. Remove it and they are locked out on their next page load, on every device.</p>
+            <span class="payoff">No developer needed</span>
+          </div>
+          <div class="card worth-card">
+            <span class="wc-emoji">👀</span>
+            <h3>The owner can view as any partner</h3>
+            <p>A read-only "view as" for the business owner, so he can see exactly what a partner sees before he rings them.</p>
+            <span class="payoff">Read only</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. SIMPLE TO RUN -->
+    <section class="section tint">
+      <div class="container">
+        <p class="eyebrow">Run by the office, not by a developer</p>
+        <h2 class="loud-h2">Nobody opens the workflow builder</h2>
+        <p class="lead-in">The things the business will want to change sit in settings, tags and fields. Change the setting and every automation that uses it follows.</p>
+
+        <figure class="proof-figure">
+          <div class="proof-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="lbl">GoHighLevel · the controls the team uses</span></div>
+          <div class="mock mock-set">
+            <div class="set-row"><div><b>Broker name on messages</b><span class="h">One setting, used by every text.</span></div><span class="val">Alex</span></div>
+            <div class="set-row"><div><b>Who gets alert emails</b><span class="h">One list, used by every alert.</span></div><span class="val">2 addresses</span></div>
+            <div class="set-row"><div><b>AI reply instructions</b><span class="h">Plain English, edited in settings.</span></div><span class="val">Edit</span></div>
+            <div class="set-row"><div><b>AI pilot group</b><span class="h">A tag on the contact. No tag, no AI.</span></div><span class="pill on">Pilot only</span></div>
+            <div class="set-row"><div><b>Test mode on date campaigns</b><span class="h">Only test records are messaged until it is lifted, one campaign at a time.</span></div><span class="pill on">On</span></div>
+            <div class="set-row"><div><b>Partner fee</b><span class="h">Fields on the partner's own contact.</span></div><span class="val">Percent · 20</span></div>
+          </div>
+          <figcaption><b>Illustration, example values.</b> One setting changed in one place, and the change is checked with a test record straight after.</figcaption>
+        </figure>
+
+        <div class="grid grid-3 worth-grid">
+          <div class="card worth-card">
+            <span class="wc-emoji">📝</span>
+            <h3>Built as drafts</h3>
+            <p>I built in a staging account first, then in the live accounts as drafts. Existing live workflows were left alone.</p>
+            <span class="payoff">Nothing live is touched</span>
+          </div>
+          <div class="card worth-card">
+            <span class="wc-emoji">🧍</span>
+            <h3>Dummy records first</h3>
+            <p>Each automation is fired on a made-up record, and I confirm the real outcome: the message received, the task on the right person.</p>
+            <span class="payoff">Proved end to end</span>
+          </div>
+          <div class="card worth-card">
+            <span class="wc-emoji">✅</span>
+            <h3>The owner says go</h3>
+            <p>He gets the exact wording and the rules for each automation, and approves them one at a time. Then it is switched on.</p>
+            <span class="payoff">His call, every time</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. HANDOVER -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">Handover</p>
+        <h2 class="loud-h2">Written down in plain English</h2>
+        <p class="lead-in">The business owns the accounts, the workflows, the data and the documents. Everything I built is listed so the owner can read it without me in the room.</p>
+
+        <figure class="proof-figure">
+          <div class="proof-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="lbl">Every automation, in one list</span></div>
+          <div class="mock mock-map">
+            <table>
+              <thead><tr><th>Automation</th><th>Starts when</th><th>Who gets it</th><th>Stops or skips when</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>12-month review</td><td class="src">365 days after a loan settles</td><td class="src">Every client on the loan, by text, once per loan</td><td class="src">Short loan terms are skipped</td><td><span class="pill on">On, test mode</span></td></tr>
+                <tr><td>New referral alert</td><td class="src">A partner submits the referral form</td><td class="src">The broker: call task and alert email</td><td class="src">Nothing</td><td><span class="pill on">On</span></td></tr>
+                <tr><td>Balloon reminder</td><td class="src">180 days before the balloon is due</td><td class="src">Every client on the loan, two texts</td><td class="src">Loans with no balloon</td><td><span class="pill off">Built, off</span></td></tr>
+                <tr><td>Google review request</td><td class="src">3 days after a home loan settles</td><td class="src">That client, by text, once</td><td class="src">Nothing</td><td><span class="pill off">Built, off</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption><b>Illustration of the real document, four rows of many.</b> The full list covers every automation in both accounts, with the exact wording of each message underneath and a plain list of what is not built yet.</figcaption>
+        </figure>
+
+        <div class="grid grid-3 worth-grid">
+          <div class="card worth-card">
+            <span class="wc-emoji">🗺️</span>
+            <h3>One-page system picture</h3>
+            <p>How the loan software, the two accounts and the portal connect, and what the team does in each place.</p>
+            <span class="payoff">One page</span>
+          </div>
+          <div class="card worth-card">
+            <span class="wc-emoji">🪪</span>
+            <h3>Quick card for daily tasks</h3>
+            <p>Give a partner access, set a fee, mark a fee paid. Every step is labelled with the screen it happens on.</p>
+            <span class="payoff">Two pages</span>
+          </div>
+          <div class="card worth-card">
+            <span class="wc-emoji">🎥</span>
+            <h3>Walkthrough video</h3>
+            <p>A narrated screen recording of the system working from start to finish, so the team can watch it again later.</p>
+            <span class="payoff">Recorded</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-section center">
+      <div class="container">
+        <h2 class="loud-h2">Running a brokerage on GoHighLevel?</h2>
+        <p class="section-sub">Whether it is lead allocation between brokers, follow-up on settled loans or a half-finished workflow that needs completing and testing, I work inside your existing account, keep what already works, and switch nothing on without your approval.</p>
+        <a class="btn btn-lg" href="https://calendly.com/harshan-flowlamina/30min" target="_blank" rel="noopener">Book a call</a>
+        <p class="contact-lines">Or email <a href="mailto:harshan@flowlamina.com">harshan@flowlamina.com</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo-sm.png" alt="" width="26" height="26">
+        <span>Flowlamina</span>
+      </a>
+      <p>© Flowlamina</p>
+      <div class="footer-links">
+        <a href="/resources/">Resources</a>
+        <a href="https://www.youtube.com/@hkaiautomate" target="_blank" rel="noopener">YouTube</a>
+        <a href="mailto:harshan@flowlamina.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Email address copied</div>
+  <script>
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
+      a.addEventListener('click', () => {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText('harshan@flowlamina.com').then(() => {
+          toast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+        });
+      });
+    });
+  </script>
+
+  <!-- GoatCounter — privacy-friendly page-view counts, no cookies. -->
+  <script data-goatcounter="https://flowlamina.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+</body>
+</html>
